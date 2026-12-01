@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Mi Cámara</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="camera-content">
+
+  <div class="camera-container">
+
+    <div class="photo-preview">
+
+      <ion-img
+        *ngIf="photoUrl; else emptyCamera"
+        [src]="photoUrl">
+      </ion-img>
+
+      <ng-template #emptyCamera>
+        <div class="empty-state">
+          <div class="camera-icon">📷</div>
+          <h2>Tu cámara</h2>
+          <p>Presiona el botón para tomar una fotografía.</p>
+        </div>
+      </ng-template>
+
+    </div>
+
+    <div class="camera-controls">
+
+      <ion-button
+        expand="block"
+        shape="round"
+        (click)="takePhoto()">
+        📸 Tomar fotografía
+      </ion-button>
+
+      <ion-button
+        *ngIf="photoUrl"
+        expand="block"
+        fill="outline"
+        shape="round"
+        color="medium"
+        (click)="resetPhoto()">
+        Volver a tomar
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

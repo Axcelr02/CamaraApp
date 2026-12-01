@@ -1,0 +1,61 @@
+
+.camera-content {
+  --background: #101114;
+}
+
+.camera-container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  gap: 25px;
+}
+
+.photo-preview {
+  width: 100%;
+  height: 430px;
+  background: #202127;
+  border: 2px solid #383943;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-preview ion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 25px;
+  color: white;
+}
+
+.camera-icon {
+  font-size: 65px;
+}
+
+.empty-state h2 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.empty-state p {
+  color: #aaa;
+}
+
+.camera-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camera-controls ion-button {
+  height: 52px;
+  font-weight: bold;
+}
