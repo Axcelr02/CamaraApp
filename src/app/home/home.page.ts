@@ -42,12 +42,12 @@ export class HomePage {
       const photo = await Camera.getPhoto({
         quality: 90,
         allowEditing: false,
-        resultType: CameraResultType.Uri,
+        resultType: CameraResultType.DataUrl,
         source: CameraSource.Camera,
         saveToGallery: true
       });
 
-      this.photoUrl = photo.webPath;
+      this.photoUrl = photo.dataUrl;
 
     } catch (error) {
       alert('Error al abrir la cámara: ' + JSON.stringify(error));

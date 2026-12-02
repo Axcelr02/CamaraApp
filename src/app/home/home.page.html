@@ -10,10 +10,10 @@
 
     <div class="photo-preview">
 
-      <ion-img
-        *ngIf="photoUrl; else emptyCamera"
-        [src]="photoUrl">
-      </ion-img>
+      <img
+  *ngIf="photoUrl; else emptyCamera"
+  [src]="photoUrl"
+  alt="Fotografía tomada">
 
       <ng-template #emptyCamera>
         <div class="empty-state">
