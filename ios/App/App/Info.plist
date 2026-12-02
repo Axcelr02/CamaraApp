@@ -20,10 +20,16 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+
 	<key>NSCameraUsageDescription</key>
-<string>CamaraApp necesita acceder a la cámara para tomar fotografías.</string>
-<key>NSPhotoLibraryAddUsageDescription</key>
-<string>CamaraApp necesita permiso para guardar fotografías en tu galería.</string>
+	<string>CamaraApp necesita acceder a la cámara para tomar fotografías.</string>
+
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>CamaraApp necesita acceder a la biblioteca de fotografías.</string>
+
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>CamaraApp necesita permiso para guardar fotografías en tu galería.</string>
+
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
