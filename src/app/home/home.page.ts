@@ -35,24 +35,30 @@ export class HomePage {
 
   photoUrl: string | undefined;
 
-  async takePhoto() {
-    alert('El botón está funcionando');
+  photos: string[] = [];
 
+  async takePhoto() {
     try {
       const photo = await Camera.getPhoto({
         quality: 90,
         allowEditing: false,
         resultType: CameraResultType.DataUrl,
         source: CameraSource.Camera,
-        saveToGallery: true
+        saveToGallery: false
       });
 
-      this.photoUrl = photo.dataUrl;
+      if (photo.dataUrl) {
+        this.photoUrl = photo.dataUrl;
+        this.photos.unshift(photo.dataUrl);
+      }
 
     } catch (error) {
-      alert('Error al abrir la cámara: ' + JSON.stringify(error));
-      console.error('Error de cámara:', error);
+      console.error('Error al abrir la cámara:', error);
     }
+  }
+
+  selectPhoto(photo: string) {
+    this.photoUrl = photo;
   }
 
   resetPhoto() {

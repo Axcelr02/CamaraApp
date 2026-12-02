@@ -8,12 +8,13 @@
 
   <div class="camera-container">
 
+    <!-- Vista previa -->
     <div class="photo-preview">
 
-      <img
-  *ngIf="photoUrl; else emptyCamera"
-  [src]="photoUrl"
-  alt="Fotografía tomada">
+      <ion-img
+        *ngIf="photoUrl; else emptyCamera"
+        [src]="photoUrl">
+      </ion-img>
 
       <ng-template #emptyCamera>
         <div class="empty-state">
@@ -25,6 +26,7 @@
 
     </div>
 
+    <!-- Controles de cámara -->
     <div class="camera-controls">
 
       <ion-button
@@ -41,8 +43,39 @@
         shape="round"
         color="medium"
         (click)="resetPhoto()">
-        Volver a tomar
+        Quitar selección
       </ion-button>
+
+    </div>
+
+    <!-- Galería temporal -->
+    <div class="gallery-section">
+
+      <div class="gallery-header">
+        <h2>Mi galería</h2>
+        <span>{{ photos.length }} fotografías</span>
+      </div>
+
+      <div *ngIf="photos.length > 0; else emptyGallery"
+           class="gallery-grid">
+
+        <div
+          class="gallery-item"
+          *ngFor="let photo of photos; let i = index"
+          (click)="selectPhoto(photo)">
+
+          <img [src]="photo" [alt]="'Fotografía ' + (i + 1)">
+
+        </div>
+
+      </div>
+
+      <ng-template #emptyGallery>
+        <div class="empty-gallery">
+          <p>Todavía no tienes fotografías.</p>
+          <p>Las imágenes que tomes aparecerán aquí.</p>
+        </div>
+      </ng-template>
 
     </div>
 
